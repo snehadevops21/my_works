@@ -88,8 +88,14 @@ PROJECTS = [
         "title": "Coffee Campaign Ad Design",
         "category": "coffee-ads",
         "category_label": "☕ Coffee Ads",
-        "media_type": "youtube_video",
-        "src": "https://www.youtube.com/playlist?list=PLE2-qKOREEuE",
+        "media_type": "playlist_group",
+        "playlists": [
+            {
+                "label": "Coffee Ads",
+                "embed_url": to_youtube_playlist_embed("https://www.youtube.com/playlist?list=PLE2-qKOREEuE"),
+                "watch_url": "https://www.youtube.com/playlist?list=PLE2-qKOREEuE",
+            }
+        ],
         "description": "Featured promotional visual direction crafted for a coffee brand ad campaign.",
         "tags": ["Coffee Ads", "Ad Creative", "Visual Direction"],
     },
