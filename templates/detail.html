@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ project.title }} - Sneha Work Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="detail-header">
+        <a href="/" class="nav-btn">⬅️ Back</a>
+        <h1 class="hero-title" style="font-size: 26px;">{{ project.title }}</h1>
+    </div>
+
+    {% if project.media_type == 'drive_folder' %}
+    <!-- CLEAN DRIVE ARCHIVE VIEW (NO BLACK BOX OR GIANT EMPTY SPACE) -->
+    <div class="drive-detail-card">
+        <div class="drive-detail-left">
+            <div class="folder-icon">📁</div>
+            <div class="folder-text">Google Drive Collection</div>
+            <a href="{{ project.drive_url }}" target="_blank" rel="noopener noreferrer" class="external-btn">
+                Open Full Drive Folder ↗
+            </a>
+        </div>
+
+        <div class="drive-detail-right">
+            <span class="badge">{{ project.category_label }}</span>
+            <h3 class="section-label">About This Collection</h3>
+            <p style="line-height: 1.65; color: #cbd5e1;">{{ project.description }}</p>
+
+            <h3 class="section-label">Skills & Tools</h3>
+            <div>
+                {% for tag in project.tags %}
+                    <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- CLEAN MEDIA + INFO VIEW (FOR YOUTUBE / PLAYLISTS / VIDEOS) -->
+    <div class="detail-container compact-detail">
+        <div class="compact-box">
+            {% if project.playlists %}
+                <div class="playlist-grid" id="playlistTabs">
+                    {% for pl in project.playlists %}
+                        <button type="button"
+                                class="pl-tab {% if loop.first %}active{% endif %}"
+                                data-embed="{{ pl.embed_url }}">
+                            {{ pl.label }}
+                        </button>
+                    {% endfor %}
+                </div>
+                <div class="compact-media-frame">
+                    <iframe id="detailPlayer" src="{{ project.playlists[0].embed_url }}" allowfullscreen></iframe>
+                </div>
+            {% elif project.media_type == 'youtube' and project.src %}
+                <div class="compact-media-frame">
+                    <iframe src="{{ project.src }}" allowfullscreen></iframe>
+                </div>
+            {% elif project.media_type == 'video' and project.src %}
+                <div class="compact-media-frame">
+                    <video src="{{ project.src }}" controls></video>
+                </div>
+            {% else %}
+                <div class="compact-media-frame">
+                    <div class="showcase-banner">
+                        <span class="showcase-emoji">✨</span>
+                        <span class="showcase-label">Preview Ready</span>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="compact-box">
+            <span class="badge">{{ project.category_label }}</span>
+            <h3 class="section-label">Description</h3>
+            <p style="line-height: 1.65; color: #cbd5e1;">{{ project.description }}</p>
+
+            <h3 class="section-label">Skills & Tools</h3>
+            <div>
+                {% for tag in project.tags %}
+                    <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+        const tabs = document.querySelectorAll('.pl-tab');
+        const player = document.getElementById('detailPlayer');
+        if (tabs.length && player) {
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    player.src = tab.dataset.embed;
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sneha Work Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="hero-box">
+        <div class="hero-badge">Creative Portfolio</div>
+        <div class="hero-title">✨ Sneha Work Collection</div>
+        <div class="hero-sub">Graphic Design • AI Video • Commercial & Social Ads • Personal Content</div>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="nav-bar">
+        <a href="/?category=all" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 4 Topics</a>
+        <a href="/?category=ai-video" class="nav-btn {% if selected_category == 'ai-video' %}active{% endif %}">🤖 AI Video</a>
+        <a href="/?category=social-ads" class="nav-btn {% if selected_category == 'social-ads' %}active{% endif %}">🎬 Commercial & Social Ads</a>
+        <a href="/?category=graphic-design" class="nav-btn {% if selected_category == 'graphic-design' %}active{% endif %}">🎨 Graphic Design</a>
+        <a href="/?category=my-content" class="nav-btn {% if selected_category == 'my-content' %}active{% endif %}">📹 Personal Content</a>
+    </div>
+
+    <!-- 4-COLUMN MAIN SHOWCASE -->
+    <div class="four-col-grid">
+        {% for item in projects %}
+        <div class="column-card">
+            <div class="col-top">
+                <span class="badge">{{ item.category_label }}</span>
+                <h2 class="col-title">{{ item.title }}</h2>
+
+                <!-- MEDIA / DRIVE / PLAYLIST AREA -->
+                <div class="col-media-box">
+                    {% if item.media_type == 'drive_folder' %}
+                        <div class="folder-preview">
+                            <div class="folder-icon">📁</div>
+                            <div class="folder-text">{{ item.topic or 'Google Drive Collection' }}</div>
+                            <a href="{{ item.drive_url }}" target="_blank" rel="noopener noreferrer" class="folder-link">
+                                Open Drive Folder ↗
+                            </a>
+                        </div>
+
+                    {% elif item.playlists %}
+                        <iframe id="player-{{ item.id }}" src="{{ item.playlists[0].embed_url }}" allowfullscreen></iframe>
+
+                    {% elif item.media_type == 'youtube' and item.src %}
+                        <iframe src="{{ item.src }}" allowfullscreen></iframe>
+
+                    {% elif item.media_type == 'video' and item.src %}
+                        <video src="{{ item.src }}" controls></video>
+
+                    {% elif item.media_type == 'image' and item.src %}
+                        <img src="{{ item.src }}" alt="{{ item.title }}">
+                    {% endif %}
+                </div>
+
+                <!-- INLINE PLAYLIST SWITCHER (IF MULTIPLE PLAYLISTS EXIST) -->
+                {% if item.playlists %}
+                <div class="inline-playlist-wrap">
+                    <div class="mini-label">Select Campaign Playlist ({{ item.playlists|length }}):</div>
+                    <div class="mini-playlist-tabs">
+                        {% for pl in item.playlists %}
+                        <button type="button"
+                                class="mini-pl-btn {% if loop.first %}active{% endif %}"
+                                data-target="player-{{ item.id }}"
+                                data-embed="{{ pl.embed_url }}">
+                            {{ pl.label }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- DESCRIPTION & TAGS DIRECTLY VISIBLE -->
+                <p class="col-desc">{{ item.description }}</p>
+            </div>
+
+            <div class="col-footer">
+                <div class="col-tags">
+                    {% for tag in item.tags %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        document.querySelectorAll('.mini-pl-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.dataset.target;
+                const iframe = document.getElementById(targetId);
+                if (iframe) {
+                    iframe.src = btn.dataset.embed;
+                }
+                const siblingButtons = btn.parentElement.querySelectorAll('.mini-pl-btn');
+                siblingButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
