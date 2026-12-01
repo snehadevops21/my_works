@@ -34,13 +34,12 @@
                 <!-- MEDIA / DRIVE / PLAYLIST AREA -->
                 <div class="col-media-box">
                     {% if item.media_type == 'drive_folder' %}
-                        <div class="folder-preview">
-                            <div class="folder-icon">📁</div>
-                            <div class="folder-text">{{ item.topic or 'Google Drive Collection' }}</div>
-                            <a href="{{ item.drive_url }}" target="_blank" rel="noopener noreferrer" class="folder-link">
-                                Open Drive Folder ↗
-                            </a>
-                        </div>
+    <div class="cover-archive-wrap">
+        <img src="{{ item.thumbnail }}" alt="{{ item.title }}" loading="lazy">
+        <a href="{{ item.drive_url }}" target="_blank" rel="noopener noreferrer" class="overlay-drive-btn">
+            📁 Open Drive Folder ↗
+        </a>
+    </div>
 
                     {% elif item.playlists %}
                         <iframe id="player-{{ item.id }}" src="{{ item.playlists[0].embed_url }}" allowfullscreen></iframe>
