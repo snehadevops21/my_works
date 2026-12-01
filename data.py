@@ -87,7 +87,7 @@ PROJECTS = [
         "id": "5",
         "title": "Coffee Campaign Ad Design",
         "category": "coffee-ads",
-        "category_label": "☕ Coffee Ads",
+        "category_label": "☕ Others",
         "media_type": "playlist_group",
         "playlists": [
             {
