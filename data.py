@@ -47,9 +47,12 @@ PROJECTS = [
         "category": "social-ads",
         "category_label": "🎬 Commercial & Social Ads",
         "media_type": "playlist_group",
-        "src": to_youtube_playlist_embed(RAW_SOCIAL_PLAYLISTS[0][1]),
         "playlists": [
-            {"label": name, "embed_url": to_youtube_playlist_embed(url), "watch_url": url}
+            {
+                "label": name,
+                "embed_url": to_youtube_playlist_embed(url),
+                "watch_url": url,
+            }
             for name, url in RAW_SOCIAL_PLAYLISTS
         ],
         "description": "A complete collection of high-converting short-form promotional videos, product showcases, and social media reels across multiple campaign playlists.",

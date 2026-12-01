@@ -3,27 +3,25 @@ from data import PROJECTS
 
 app = Flask(__name__)
 
+
 @app.route("/")
 def home():
-    # Check if user clicked a category filter in the URL (e.g., /?category=ai-video)
-    selected_category = request.args.get("category", "all")
-    
-    if selected_category == "all":
+    selected_category = request.args.get("category", "all").strip().lower()
+
+    if selected_category == "all" or not selected_category:
         filtered_projects = PROJECTS
+        selected_category = "all"
     else:
-        filtered_projects = [p for p in PROJECTS if p["category"] == selected_category]
-        
+        filtered_projects = [
+            item for item in PROJECTS if item.get("category", "").lower() == selected_category
+        ]
+
     return render_template(
-        "index.html", 
-        projects=filtered_projects, 
-        selected_category=selected_category
+        "index.html",
+        projects=filtered_projects,
+        selected_category=selected_category,
     )
 
-@app.route("/project/<project_id>")
-def project_detail(project_id):
-    # Find the exact project clicked by the user
-    project = next((p for p in PROJECTS if p["id"] == project_id), None)
-    return render_template("detail.html", project=project)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
