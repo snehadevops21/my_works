@@ -81,5 +81,16 @@ PROJECTS = [
         "drive_url": "https://drive.google.com/drive/folders/1F6SnrIdyAzpg9gM8YSZgbYuI_JWe37gf?usp=sharing",
         "description": "Original short-form storytelling, creative scripts, and visual edits.",
         "tags": ["Storytelling", "Directing", "Editing"]
-    }
+    },
+
+    {
+        "id": "5",
+        "title": "Coffee Campaign Ad Design",
+        "category": "coffee-ads",
+        "category_label": "☕ Coffee Ads",
+        "media_type": "image",
+        "src": "/static/thumbs/Coffee Ads.mp4",
+        "description": "Featured promotional visual direction crafted for a coffee brand ad campaign.",
+        "tags": ["Coffee Ads", "Ad Creative", "Visual Direction"],
+    },
 ]

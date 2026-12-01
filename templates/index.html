@@ -14,11 +14,11 @@
                 <div class="hero-left">
                     <div class="hero-badge">✨ Creative Portfolio</div>
                     <h1 class="hero-title">Sneha Work Collection</h1>
-                    <p class="hero-sub">AI Video • Commercial &amp; Social Ads • Graphic Design • Personal Content</p>
+                    <p class="hero-sub">AI Video • Commercial &amp; Social Ads • Graphic Design • Personal Content • Coffee Ads</p>
                 </div>
                 <div class="hero-right">
                     <div class="stat-badge">
-                        <span class="stat-num">4</span>
+                        <span class="stat-num">5</span>
                         <span class="stat-txt">Core Pillars</span>
                     </div>
                     <div class="stat-badge">
@@ -31,14 +31,15 @@
 
         <!-- Category Filter Bar -->
         <nav class="nav-bar" aria-label="Work Categories">
-            <a href="/?category=all" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 4 Topics</a>
+            <a href="/?category=all" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 5 Pillars</a>
             <a href="/?category=ai-video" class="nav-btn {% if selected_category == 'ai-video' %}active{% endif %}">🤖 AI Video</a>
             <a href="/?category=social-ads" class="nav-btn {% if selected_category == 'social-ads' %}active{% endif %}">🎬 Commercial &amp; Social Ads</a>
             <a href="/?category=graphic-design" class="nav-btn {% if selected_category == 'graphic-design' %}active{% endif %}">🎨 Graphic Design</a>
             <a href="/?category=my-content" class="nav-btn {% if selected_category == 'my-content' %}active{% endif %}">📹 Personal Content</a>
+            <a href="/?category=coffee-ads" class="nav-btn {% if selected_category == 'coffee-ads' %}active{% endif %}">☕ Coffee Ads</a>
         </nav>
 
-        <!-- 4-COLUMN MAIN SHOWCASE -->
+        <!-- MULTI-COLUMN SHOWCASE -->
         <main class="four-col-grid">
             {% for item in projects %}
             <article class="column-card">
@@ -67,7 +68,9 @@
                             <video src="{{ item.src }}" controls playsinline preload="metadata"></video>
 
                         {% elif item.media_type == 'image' and item.src %}
-                            <img src="{{ item.src }}" alt="{{ item.title }}" loading="lazy">
+                            <div class="cover-archive-wrap">
+                                <img src="{{ item.src }}" alt="{{ item.title }}" loading="lazy">
+                            </div>
                         {% endif %}
                     </div>
 
