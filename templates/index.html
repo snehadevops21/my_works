@@ -14,7 +14,7 @@
                 <div class="hero-left">
                     <div class="hero-badge">✨ Creative Portfolio</div>
                     <h1 class="hero-title">Sneha Work Collection</h1>
-                    <p class="hero-sub">Web Development • AI Video • Commercial &amp; Social Ads • Graphic Design • Personal Content • Coffee Ads</p>
+                    <p class="hero-sub">Web Development • AI Video • Commercial &amp; Social Ads • Graphic Design • Personal Content • Others</p>
                 </div>
                 <div class="hero-right">
                     <div class="stat-badge">
@@ -31,40 +31,30 @@
 
         <!-- Category Filter Bar -->
         <nav class="nav-bar" aria-label="Work Categories">
-            <a href="/?category=all" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 6 Pillars</a>
-            <a href="/?category=web-dev" class="nav-btn {% if selected_category == 'web-dev' %}active{% endif %}">💻 Web Development</a>
-            <a href="/?category=ai-video" class="nav-btn {% if selected_category == 'ai-video' %}active{% endif %}">🤖 AI Video</a>
-            <a href="/?category=social-ads" class="nav-btn {% if selected_category == 'social-ads' %}active{% endif %}">🎬 Commercial &amp; Social Ads</a>
-            <a href="/?category=graphic-design" class="nav-btn {% if selected_category == 'graphic-design' %}active{% endif %}">🎨 Graphic Design</a>
-            <a href="/?category=my-content" class="nav-btn {% if selected_category == 'my-content' %}active{% endif %}">📹 Personal Content</a>
-            <a href="/?category=coffee-ads" class="nav-btn {% if selected_category == 'coffee-ads' %}active{% endif %}">☕ Coffee Ads</a>
+            <a href="/" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 6 Pillars</a>
+            <a href="/web-dev" class="nav-btn {% if selected_category == 'web-dev' %}active{% endif %}">💻 Web Development</a>
+            <a href="/ai-video" class="nav-btn {% if selected_category == 'ai-video' %}active{% endif %}">🤖 AI Video</a>
+            <a href="/social-ads" class="nav-btn {% if selected_category == 'social-ads' %}active{% endif %}">🎬 Commercial &amp; Social Ads</a>
+            <a href="/graphic-design" class="nav-btn {% if selected_category == 'graphic-design' %}active{% endif %}">🎨 Graphic Design</a>
+            <a href="/my-content" class="nav-btn {% if selected_category == 'my-content' %}active{% endif %}">📹 Personal Content</a>
+            <a href="/others" class="nav-btn {% if selected_category == 'others' %}active{% endif %}">✨ Others</a>
         </nav>
 
-        <!-- MULTI-COLUMN SHOWCASE -->
+        <!-- 3x2 GRID SHOWCASE -->
         <main class="four-col-grid">
             {% for item in projects %}
             <article class="column-card">
                 <div class="col-top">
-                    <div class="card-header-row"></div>
-                    <span class="badge">{{ item.category_label }}</span>
-                    <button type="button" class="copy-link-btn" data-path="/{{ item.category }}" title="Copy direct link to this pillar">
-                            🔗 Share
+                    <div class="card-header-row">
+                        <span class="badge">{{ item.category_label }}</span>
+                        <button type="button" class="copy-link-btn" data-path="/{{ item.category }}" title="Copy direct link for your portfolio">
+                            🔗 Copy Link
                         </button>
                     </div>
                     <h2 class="col-title">{{ item.title }}</h2>
 
                     <div class="col-media-box">
-                        {% if item.media_type == 'drive_folder' %}
-                            <div class="cover-archive-wrap">
-                                {% if item.thumbnail %}
-                                    <img src="{{ item.thumbnail }}" alt="{{ item.title }}" loading="lazy">
-                                {% endif %}
-                                <a href="{{ item.drive_url }}" target="_blank" rel="noopener noreferrer" class="overlay-drive-btn">
-                                    📁 Open Drive Folder ↗
-                                </a>
-                            </div>
-
-                            {% elif item.media_type == 'live_site' %}
+                        {% if item.media_type == 'live_site' %}
                             <div class="cover-archive-wrap">
                                 {% if item.thumbnail %}
                                     <img src="{{ item.thumbnail }}" alt="{{ item.title }}" loading="lazy">
@@ -74,6 +64,15 @@
                                 </a>
                             </div>
 
+                        {% elif item.media_type == 'drive_folder' %}
+                            <div class="cover-archive-wrap">
+                                {% if item.thumbnail %}
+                                    <img src="{{ item.thumbnail }}" alt="{{ item.title }}" loading="lazy">
+                                {% endif %}
+                                <a href="{{ item.drive_url }}" target="_blank" rel="noopener noreferrer" class="overlay-drive-btn">
+                                    📁 Open Drive Folder ↗
+                                </a>
+                            </div>
 
                         {% elif item.playlists %}
                             <iframe id="player-{{ item.id }}" src="{{ item.playlists[0].embed_url }}" allowfullscreen loading="lazy"></iframe>
@@ -132,9 +131,8 @@
                 }
             });
         });
-    </script>
 
-    document.querySelectorAll('.copy-link-btn').forEach(btn => {
+        document.querySelectorAll('.copy-link-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const fullUrl = window.location.origin + btn.dataset.path;
                 await navigator.clipboard.writeText(fullUrl);
@@ -143,6 +141,6 @@
                 setTimeout(() => { btn.textContent = original; }, 1800);
             });
         });
-        
+    </script>
 </body>
 </html>
