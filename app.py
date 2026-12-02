@@ -5,8 +5,9 @@ app = Flask(__name__)
 
 
 @app.route("/")
-def home():
-    selected_category = request.args.get("category", "all").strip().lower()
+@app.route("/<category_slug>")
+def home(category_slug=None):
+    selected_category = (category_slug or request.args.get("category", "all")).strip().lower()
 
     if selected_category == "all" or not selected_category:
         filtered_projects = PROJECTS

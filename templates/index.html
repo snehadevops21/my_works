@@ -45,7 +45,12 @@
             {% for item in projects %}
             <article class="column-card">
                 <div class="col-top">
+                    <div class="card-header-row"></div>
                     <span class="badge">{{ item.category_label }}</span>
+                    <button type="button" class="copy-link-btn" data-path="/{{ item.category }}" title="Copy direct link to this pillar">
+                            🔗 Share
+                        </button>
+                    </div>
                     <h2 class="col-title">{{ item.title }}</h2>
 
                     <div class="col-media-box">
@@ -128,5 +133,16 @@
             });
         });
     </script>
+
+    document.querySelectorAll('.copy-link-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const fullUrl = window.location.origin + btn.dataset.path;
+                await navigator.clipboard.writeText(fullUrl);
+                const original = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => { btn.textContent = original; }, 1800);
+            });
+        });
+        
 </body>
 </html>
