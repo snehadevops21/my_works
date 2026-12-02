@@ -14,11 +14,11 @@
                 <div class="hero-left">
                     <div class="hero-badge">✨ Creative Portfolio</div>
                     <h1 class="hero-title">Sneha Work Collection</h1>
-                    <p class="hero-sub">AI Video • Commercial &amp; Social Ads • Graphic Design • Personal Content • Coffee Ads</p>
+                    <p class="hero-sub">Web Development • AI Video • Commercial &amp; Social Ads • Graphic Design • Personal Content • Coffee Ads</p>
                 </div>
                 <div class="hero-right">
                     <div class="stat-badge">
-                        <span class="stat-num">5</span>
+                        <span class="stat-num">6</span>
                         <span class="stat-txt">Core Pillars</span>
                     </div>
                     <div class="stat-badge">
@@ -31,7 +31,8 @@
 
         <!-- Category Filter Bar -->
         <nav class="nav-bar" aria-label="Work Categories">
-            <a href="/?category=all" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 5 Pillars</a>
+            <a href="/?category=all" class="nav-btn {% if selected_category == 'all' %}active{% endif %}">🌟 All 6 Pillars</a>
+            <a href="/?category=web-dev" class="nav-btn {% if selected_category == 'web-dev' %}active{% endif %}">💻 Web Development</a>
             <a href="/?category=ai-video" class="nav-btn {% if selected_category == 'ai-video' %}active{% endif %}">🤖 AI Video</a>
             <a href="/?category=social-ads" class="nav-btn {% if selected_category == 'social-ads' %}active{% endif %}">🎬 Commercial &amp; Social Ads</a>
             <a href="/?category=graphic-design" class="nav-btn {% if selected_category == 'graphic-design' %}active{% endif %}">🎨 Graphic Design</a>
@@ -57,6 +58,17 @@
                                     📁 Open Drive Folder ↗
                                 </a>
                             </div>
+
+                            {% elif item.media_type == 'live_site' %}
+                            <div class="cover-archive-wrap">
+                                {% if item.thumbnail %}
+                                    <img src="{{ item.thumbnail }}" alt="{{ item.title }}" loading="lazy">
+                                {% endif %}
+                                <a href="{{ item.live_url }}" target="_blank" rel="noopener noreferrer" class="overlay-drive-btn">
+                                    🌐 Open Live Demo ↗
+                                </a>
+                            </div>
+
 
                         {% elif item.playlists %}
                             <iframe id="player-{{ item.id }}" src="{{ item.playlists[0].embed_url }}" allowfullscreen loading="lazy"></iframe>

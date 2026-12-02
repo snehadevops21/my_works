@@ -29,8 +29,21 @@ RAW_SOCIAL_PLAYLISTS = [
 ]
 
 PROJECTS = [
+
     {
         "id": "1",
+        "title": "Responsive Web Development",
+        "category": "web-dev",
+        "category_label": "💻 Web Development",
+        "media_type": "live_site",
+        "thumbnail": "/static/thumbsMemoirs.jpeg",
+        "live_url": "https://memoirs-confession-website.vercel.app/",
+        "description": "Modern, responsive web application designed and deployed live with clean UI/UX and cross-device compatibility.",
+        "tags": ["Web Design", "React", "Vite", "Tailwind CSS","Framer Motion", "Supabase", "Vercel Live"],
+    },
+
+    {
+        "id": "2",
         "title": "Cinematic AI Product Reveal",
         "category": "ai-video",
         "category_label": "🤖 AI Video",
@@ -42,7 +55,7 @@ PROJECTS = [
         "tags": ["AI Video", "Prompt Engineering", "Color Grading"]
     },
     {
-        "id": "2",
+        "id": "3",
         "title": "Social Media & Ad Campaign Edits",
         "category": "social-ads",
         "category_label": "🎬 Commercial & Social Ads",
@@ -59,7 +72,7 @@ PROJECTS = [
         "tags": ["Video Editing", "Reels", "Commercial Ads", "CapCut / Premiere"]
     },
     {
-        "id": "3",
+        "id": "4",
         "title": "Brand Identity & Social Posters",
         "category": "graphic-design",
         "category_label": "🎨 Graphic Design",
@@ -71,7 +84,7 @@ PROJECTS = [
         "tags": ["Graphic Design", "Typography", "Branding"]
     },
     {
-        "id": "4",
+        "id": "5",
         "title": "Personal Creative Visuals",
         "category": "my-content",
         "category_label": "📹 Personal Content",
@@ -84,7 +97,7 @@ PROJECTS = [
     },
 
     {
-        "id": "5",
+        "id": "6",
         "title": "Coffee Campaign Ad Design",
         "category": "coffee-ads",
         "category_label": "☕ Others",

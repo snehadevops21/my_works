@@ -167,7 +167,7 @@ body {
 /* 4-COLUMN SHOWCASE GRID */
 .four-col-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 1.8vw, 24px);
     align-items: stretch;
 }
