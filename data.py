@@ -36,7 +36,7 @@ PROJECTS = [
         "category": "web-dev",
         "category_label": "💻 Web Development",
         "media_type": "live_site",
-        "thumbnail": "/static/thumbsMemoirs.jpeg",
+        "thumbnail": "/static/thumbs/Memoirs.jpeg",
         "live_url": "https://memoirs-confession-website.vercel.app/",
         "description": "Modern, responsive web application designed and deployed live with clean UI/UX and cross-device compatibility.",
         "tags": ["Web Design", "React", "Vite", "Tailwind CSS","Framer Motion", "Supabase", "Vercel Live"],
